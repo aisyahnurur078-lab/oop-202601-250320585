@@ -1,0 +1,52 @@
+@startuml
+title Sequence Diagram - Pengajuan Peminjaman
+
+actor Klien as "HTTP Client"
+participant "AsetController" as Ctrl
+participant "AsetService" as Svc
+participant "AsetRepository" as Repo
+participant "JadwalPeminjaman" as Jadwal
+
+== Skenario 1: Sukses (tidak bentrok, kuota cukup) ==
+
+Klien -> Ctrl : POST /api/aset (AsetRequest)
+activate Ctrl
+
+Ctrl -> Svc : buat(permintaan)
+activate Svc
+
+Svc -> Repo : simpan(aset)
+activate Repo
+Repo --> Svc : (void)
+deactivate Repo
+
+Svc --> Ctrl : AsetResponse
+deactivate Svc
+
+Ctrl --> Klien : 201 Created + AsetResponse
+deactivate Ctrl
+
+|||
+
+== Skenario 2: Pengajuan Peminjaman ==
+
+actor Peminjam
+participant "JadwalPeminjaman" as Jadwal2
+
+Peminjam -> Jadwal2 : ajukan(baru)
+activate Jadwal2
+
+Jadwal2 -> Jadwal2 : bentrok(baru)
+
+alt TIDAK BENTROK - kuota laptop cukup
+    Jadwal2 -> Jadwal2 : tambah(baru)
+    Jadwal2 --> Peminjam : (void) - pengajuan berhasil
+else BENTROK dengan peminjaman lain
+    Jadwal2 --> Peminjam : throws PeminjamanBentrokException
+else KUOTA LAPTOP HABIS
+    Jadwal2 --> Peminjam : throws KuotaHabisException
+end
+
+deactivate Jadwal2
+
+@enduml

@@ -122,3 +122,5 @@ Sama seperti di atas. `LayananDenda` bergantung pada abstraksi `AturanDenda`, bu
 | OCP | `LayananDenda` | `DendaFlat`, `DendaProgresif` | Strategi baru tidak mengubah `LayananDenda` |
 | DIP | `AsetService` | `AsetRepository`, `InMemoryAsetRepository` | Bergantung pada interface, bukan implementasi |
 | DIP | `LayananDenda` | `AturanDenda`, `DendaFlat`, `DendaProgresif` | Strategi disuntikkan lewat konstruktor |
+
+

@@ -25,6 +25,8 @@ package "id.ac.upb.asetpinjam.model" {
         {abstract} + hitungDenda(hariTerlambat: int): long
     }
 
+
+
     class Laptop {
         - spesifikasi: String
         - nomorInventaris: String
@@ -34,6 +36,8 @@ package "id.ac.upb.asetpinjam.model" {
         + getJenis(): JenisAset
         + hitungDenda(hariTerlambat: int): long
     }
+
+
 
     class AlatLab {
         - laboratorium: String
@@ -45,6 +49,8 @@ package "id.ac.upb.asetpinjam.model" {
         + hitungDenda(hariTerlambat: int): long
     }
 
+
+
     class Ruang {
         - kapasitas: int
         + Ruang(kode: String, nama: String, kapasitas: int)
@@ -53,12 +59,15 @@ package "id.ac.upb.asetpinjam.model" {
         + hitungDenda(hariTerlambat: int): long
     }
 
+
+
     class Peminjam <<record>> {
         - id: String
         - nama: String
         + id(): String
         + nama(): String
     }
+
 
     class Peminjaman {
         - id: String
@@ -78,11 +87,13 @@ package "id.ac.upb.asetpinjam.model" {
         + ubahStatus(baru: StatusPeminjaman): void
     }
 
+
     enum StatusAset {
         TERSEDIA
         DIPINJAM
         RUSAK
     }
+
 
     enum Kondisi {
         BAIK
@@ -90,17 +101,20 @@ package "id.ac.upb.asetpinjam.model" {
         RUSAK_BERAT
     }
 
+
     enum JenisAset {
         RUANG
         LAPTOP
         ALAT_LAB
     }
 
+
     enum TingkatRisiko {
         RENDAH
         SEDANG
         TINGGI
     }
+
 
     enum StatusPeminjaman {
         DIAJUKAN
@@ -111,6 +125,7 @@ package "id.ac.upb.asetpinjam.model" {
         TERLAMBAT
         DIKEMBALIKAN
     }
+
 }
 
 package "id.ac.upb.asetpinjam.kontrak" {
@@ -118,19 +133,23 @@ package "id.ac.upb.asetpinjam.kontrak" {
         + bisaDipinjam(): boolean
     }
 
+
     interface AturanDenda {
         + hitung(aset: Aset, hariTerlambat: int): long
     }
 }
+
 
 package "id.ac.upb.asetpinjam.denda" {
     class DendaFlat {
         + hitung(aset: Aset, hariTerlambat: int): long
     }
 
+
     class DendaProgresif {
         + hitung(aset: Aset, hariTerlambat: int): long
     }
+
 
     class LayananDenda {
         - aturan: AturanDenda
@@ -138,6 +157,7 @@ package "id.ac.upb.asetpinjam.denda" {
         + hitung(aset: Aset, hariTerlambat: int): long
     }
 }
+
 
 package "id.ac.upb.asetpinjam.katalog" {
     class KatalogAset {
@@ -148,6 +168,7 @@ package "id.ac.upb.asetpinjam.katalog" {
         + cari(kata: String, jenis: JenisAset): List<Aset>
     }
 }
+
 
 package "id.ac.upb.asetpinjam.exception" {
     class AsetPinjamException {
@@ -171,6 +192,7 @@ package "id.ac.upb.asetpinjam.exception" {
         + StatusTidakSahException()
     }
 }
+
 
 package "id.ac.upb.asetpinjam.dao" {
     interface AsetDAO {
@@ -211,6 +233,7 @@ package "id.ac.upb.asetpinjam.dao" {
     }
 }
 
+
 package "id.ac.upb.asetpinjam.jadwal" {
     class JadwalPeminjaman {
         - daftar: List<Peminjaman>
@@ -226,6 +249,7 @@ package "id.ac.upb.asetpinjam.jadwal" {
         + ajukan(baru: Peminjaman): void
     }
 }
+
 
 package "id.ac.upb.asetpinjam.api.aset" {
 
@@ -290,6 +314,7 @@ package "id.ac.upb.asetpinjam.api.aset" {
         + AsetSudahAdaException(kode: String)
     }
 }
+
 
 package "id.ac.upb.asetpinjam.api.error" {
     class GlobalExceptionHandler <<ControllerAdvice>> {
@@ -361,3 +386,5 @@ GlobalExceptionHandler ..> AsetTidakDitemukanException
 GlobalExceptionHandler ..> AsetSudahAdaException
 
 @enduml
+
+

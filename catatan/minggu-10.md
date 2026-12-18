@@ -2,7 +2,7 @@
 
 ## Yang saya kerjakan
 
-Minggu ini saya mengimplementasikan dua design pattern utama. Pertama, saya mengisi `AsetFactory.buat()` yang sebelumnya hanya melempar `UnsupportedOperationException`. Factory ini sekarang mem-parse varargs atribut sesuai jenis aset — mengonversi kapasitas ke integer untuk `RUANG`, mengambil dua string untuk `LAPTOP`, dan memvalidasi nama enum `TingkatRisiko` untuk `ALAT_LAB`. Semua masukan tidak valid menghasilkan `IllegalArgumentException` dengan pesan yang deskriptif. Kedua, saya memastikan `LayananDenda` sudah menerima `AturanDenda` lewat konstruktor (pola Strategy) dan menolak null. Selain itu, saya menulis sembilan tes tambahan di folder `mahasiswa/` yang berfokus pada perilaku denda dan invariant antar strategi.
+Pada minggu ini saya  mengimplementasikan dua design pattern utama.Saya mengisi `AsetFactory.buat()` yang sebelumnya hanya  `UnsupportedOperationException`. Factory ini sekarang mem-parse varargs atribut sesuai jenis aset — mengonversi kapasitas ke integer untuk `RUANG`, mengambil dua string untuk `LAPTOP`, dan memvalidasi nama enum `TingkatRisiko` untuk `ALAT_LAB`. Semua masukan tidak valid menghasilkan `IllegalArgumentException` dengan pesan yang deskriptif.Setelah itu  saya memastikan `LayananDenda` sudah menerima `AturanDenda` lewat konstruktor (pola Strategy) dan menolak null dan saya menulis sembilan tes tambahan di folder `mahasiswa/` yang berfokus pada perilaku denda dan invariant antar strategi.
 
 ## Keputusan desain
 

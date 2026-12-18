@@ -73,3 +73,4 @@ public final class AsetFactory {
         return new AlatLab(kode, nama, atribut[0], risiko);
     }
 }
+

@@ -18,9 +18,11 @@ public class LayananDenda {
         this.aturan = aturan;
     }
 
+
     public long hitung(Aset aset, int hariTerlambat) {
         return aturan.hitung(aset, hariTerlambat);
     }
+    
 }
 
 

@@ -11,6 +11,7 @@ import id.ac.upb.asetpinjam.model.Peminjaman;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+
 /**
  * Keputusan batas waktu: peminjaman yang selesai tepat saat peminjaman lain mulai
  * dianggap TIDAK bentrok (rentang dianggap setengah terbuka [mulai, selesai)).
@@ -25,6 +26,7 @@ class BatasBentrokTest {
         jadwal = new JadwalPeminjaman(Varian.aktif().kuotaLaptop);
     }
 
+
     @Test
     void selesaiSamaDenganMulaiTidakBentrok() {
         // R-1 dipakai 09:00–11:00, lalu 11:00–13:00 — harus bisa berurutan
@@ -32,6 +34,7 @@ class BatasBentrokTest {
         Peminjaman baru = pinjam("2", peminjam("P2"), ruang("R-1"), 11, 13);
         assertThat(jadwal.bentrok(baru)).isFalse();
     }
+
 
     @Test
     void mulaiSamaDenganSelesaiTidakBentrok() {
@@ -41,6 +44,7 @@ class BatasBentrokTest {
         assertThat(jadwal.bentrok(baru)).isFalse();
     }
 
+
     @Test
     void satuMenitSebelumBatasTidakBentrok() {
         // 09:00–10:59 dan 11:00–12:00 — tidak tumpang tindih sama sekali
@@ -48,6 +52,7 @@ class BatasBentrokTest {
         Peminjaman baru = pinjam("2", peminjam("P2"), ruang("R-1"), 12, 14);
         assertThat(jadwal.bentrok(baru)).isFalse();
     }
+
 
     @Test
     void tumpangTindihSatuMenitBentrok() {
@@ -57,6 +62,7 @@ class BatasBentrokTest {
         assertThat(jadwal.bentrok(baru)).isTrue();
     }
 
+
     @Test
     void satumulaiDitengahRentangAdaBentrok() {
         // 08:00–14:00 sudah ada, tambah 10:00–12:00 — terkandung penuh, harus bentrok
@@ -64,6 +70,7 @@ class BatasBentrokTest {
         Peminjaman baru = pinjam("2", peminjam("P2"), ruang("R-1"), 10, 12);
         assertThat(jadwal.bentrok(baru)).isTrue();
     }
+
 
     @Test
     void asetBerbedaBatasMenyentuhTidakBentrok() {
@@ -73,6 +80,7 @@ class BatasBentrokTest {
         assertThat(jadwal.bentrok(baru)).isFalse();
     }
 
+
     @Test
     void tigaPeminjamanBerturutTidakBentrok() {
         // Tiga slot berurutan di aset yang sama: semua selesai==mulai berikutnya
@@ -81,6 +89,7 @@ class BatasBentrokTest {
         Peminjaman baru = pinjam("3", peminjam("P3"), ruang("R-1"), 12, 14);
         assertThat(jadwal.bentrok(baru)).isFalse();
     }
+
 
     @Test
     void menambahDiAntaraDuaSlotTidakBentrok() {

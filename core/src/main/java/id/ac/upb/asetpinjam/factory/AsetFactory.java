@@ -12,6 +12,7 @@ public final class AsetFactory {
 
     private AsetFactory() {
     }
+    
 
     /**
      * Buat aset sesuai jenis. Urutan atribut:
@@ -31,6 +32,7 @@ public final class AsetFactory {
         };
     }
 
+
     private static Ruang buatRuang(String kode, String nama, String[] atribut) {
         if (atribut == null || atribut.length != 1) {
             throw new IllegalArgumentException(
@@ -47,6 +49,7 @@ public final class AsetFactory {
         return new Ruang(kode, nama, kapasitas);
     }
 
+
     private static Laptop buatLaptop(String kode, String nama, String[] atribut) {
         if (atribut == null || atribut.length != 2) {
             throw new IllegalArgumentException(
@@ -55,6 +58,7 @@ public final class AsetFactory {
         }
         return new Laptop(kode, nama, atribut[0], atribut[1]);
     }
+
 
     private static AlatLab buatAlatLab(String kode, String nama, String[] atribut) {
         if (atribut == null || atribut.length != 2) {

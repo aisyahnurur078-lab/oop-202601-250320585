@@ -31,6 +31,7 @@ class DendaStrategyTest {
         assertThat(new LayananDenda(new DendaFlat()).hitung(r, 0)).isEqualTo(0L);
         assertThat(new LayananDenda(new DendaProgresif()).hitung(r, 0)).isEqualTo(0L);
     }
+    
 
     // --- Tes 2: DendaProgresif tidak boleh lebih murah dari DendaFlat ---
     @Test
@@ -47,6 +48,7 @@ class DendaStrategyTest {
         }
     }
 
+
     // --- Tes 3: DendaProgresif tidak pernah turun saat hari bertambah ---
     @Test
     void progresifMonotonNaik() {
@@ -61,6 +63,7 @@ class DendaStrategyTest {
             sebelumnya = sekarang;
         }
     }
+
 
     // --- Tes 4: multiplier antar jenis aset konsisten (Ruang 1x, Laptop 2x, AlatLab 4x) ---
     @Test
@@ -79,6 +82,7 @@ class DendaStrategyTest {
         assertThat(dendaAlat).isEqualTo(dendaRuang * 4);
     }
 
+
     // --- Tes 5: LayananDenda menolak aset null saat hitung ---
     @Test
     void layananDendaMenolakAsetNull() {
@@ -86,6 +90,7 @@ class DendaStrategyTest {
         assertThatThrownBy(() -> layanan.hitung(null, 3))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
 
     // --- Tes 6: denda Laptop dengan DendaFlat 7 hari sesuai ekspektasi ---
     @Test
@@ -95,6 +100,7 @@ class DendaStrategyTest {
         long hasil = new LayananDenda(new DendaFlat()).hitung(laptop, 7);
         assertThat(hasil).isEqualTo(70_000L);
     }
+
 
     // --- Tes 7: denda AlatLab lebih besar dari Laptop yang lebih besar dari Ruang ---
     @Test
@@ -112,6 +118,7 @@ class DendaStrategyTest {
         assertThat(da).isGreaterThan(dl);
     }
 
+
     // --- Tes 8: hari negatif ditolak oleh semua jenis aset ---
     @Test
     void hariNegatifDitolakSemua() {
@@ -123,6 +130,7 @@ class DendaStrategyTest {
         assertThatThrownBy(() -> laptop.hitungDenda(-1)).isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(() -> alat.hitungDenda(-1)).isInstanceOf(IllegalArgumentException.class);
     }
+
 
     // --- Tes 9: DendaProgresif lebih mahal dari flat setelah 7 hari ---
     @Test

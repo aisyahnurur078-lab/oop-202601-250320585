@@ -133,3 +133,4 @@ class DendaStrategyTest {
         assertThat(hasilProgresif).isGreaterThan(hasilFlat);
     }
 }
+

@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
 
 /**
  * Minggu 12: endpoint REST untuk aset.
@@ -28,7 +29,7 @@ public class AsetController {
 
     /** POST /api/aset -> 201 dan isi aset yang baru dibuat. */
     @PostMapping
-    public ResponseEntity<AsetResponse> buat(@RequestBody AsetRequest permintaan) {
+    public ResponseEntity<AsetResponse> buat(@Valid @RequestBody AsetRequest permintaan) {
         AsetResponse dibuat = service.buat(permintaan);
         return ResponseEntity.status(HttpStatus.CREATED).body(dibuat);
     }

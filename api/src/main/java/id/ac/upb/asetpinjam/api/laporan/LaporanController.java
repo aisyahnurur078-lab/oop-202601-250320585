@@ -18,11 +18,16 @@ public class LaporanController {
     }
 
     /**
-     * TODO minggu 13: jumlah aset per jenis, mis. {"RUANG":2,"LAPTOP":1}. Jenis yang belum punya aset
-     * boleh tidak muncul. Gunakan stream dengan Collectors.groupingBy dan counting.
+     * GET /api/laporan/aset-per-jenis -> jumlah aset per jenis, mis. {"RUANG":2,"LAPTOP":1}.
+     * Jenis yang belum punya aset tidak muncul.
+     * Memakai stream dengan Collectors.groupingBy + counting.
      */
     @GetMapping("/aset-per-jenis")
     public Map<String, Long> asetPerJenis() {
-        throw new UnsupportedOperationException("TODO minggu 13: LaporanController.asetPerJenis");
+        return repository.semua().stream()
+                .collect(java.util.stream.Collectors.groupingBy(
+                        aset -> aset.getJenis().name(),
+                        java.util.stream.Collectors.counting()
+                ));
     }
 }

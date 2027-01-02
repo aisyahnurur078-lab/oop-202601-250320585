@@ -2,6 +2,10 @@ package id.ac.upb.asetpinjam.api.error;
 
 import id.ac.upb.asetpinjam.api.aset.AsetSudahAdaException;
 import id.ac.upb.asetpinjam.api.aset.AsetTidakDitemukanException;
+import id.ac.upb.asetpinjam.api.peminjaman.PeminjamanTidakDitemukanException;
+import id.ac.upb.asetpinjam.exception.KuotaHabisException;
+import id.ac.upb.asetpinjam.exception.PeminjamanBentrokException;
+import id.ac.upb.asetpinjam.exception.StatusTidakSahException;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -52,5 +56,35 @@ public class GlobalExceptionHandler {
     public ResponseEntity<KesalahanApi> tanganiArgumenTidakValid(IllegalArgumentException ex) {
         KesalahanApi body = new KesalahanApi(400, ex.getMessage(), Map.of());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
+    }
+
+    @ExceptionHandler(IllegalStateException.class)
+    public ResponseEntity<KesalahanApi> tanganiStateTidakValid(IllegalStateException ex) {
+        KesalahanApi body = new KesalahanApi(400, ex.getMessage(), Map.of());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
+    }
+
+    @ExceptionHandler(PeminjamanTidakDitemukanException.class)
+    public ResponseEntity<KesalahanApi> tanganiPeminjamanTidakDitemukan(PeminjamanTidakDitemukanException ex) {
+        KesalahanApi body = new KesalahanApi(404, ex.getMessage(), Map.of());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
+    }
+
+    @ExceptionHandler(PeminjamanBentrokException.class)
+    public ResponseEntity<KesalahanApi> tanganiPeminjamanBentrok(PeminjamanBentrokException ex) {
+        KesalahanApi body = new KesalahanApi(409, ex.getMessage(), Map.of());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
+    }
+
+    @ExceptionHandler(KuotaHabisException.class)
+    public ResponseEntity<KesalahanApi> tanganiKuotaHabis(KuotaHabisException ex) {
+        KesalahanApi body = new KesalahanApi(409, ex.getMessage(), Map.of());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
+    }
+
+    @ExceptionHandler(StatusTidakSahException.class)
+    public ResponseEntity<KesalahanApi> tanganiStatusTidakSah(StatusTidakSahException ex) {
+        KesalahanApi body = new KesalahanApi(422, ex.getMessage(), Map.of());
+        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(body);
     }
 }

@@ -16,7 +16,7 @@ Saya juga membuat private record `AsetKolom` di dalam `JdbcAsetDAO` untuk mengek
 
 ## Kendala
 
-Sempat bingung di bagian mana seharusnya peminjam disimpan ke tabel `peminjam` — apakah dibuatkan DAO tersendiri, atau cukup ditangani di dalam `JdbcPeminjamanDAO`. Saya memilih menanganinya langsung di `simpanPeminjamJikaBelumAda()` karena peminjam dalam konteks ini adalah value object pelengkap peminjaman, bukan entitas yang perlu dikelola secara independen. Ini juga menjaga agar `PeminjamanDAO` tetap satu-satunya titik masuk untuk operasi peminjaman.
+Tes awalnya gagal semua karena `password authentication failed`. Saya menyamakan password user database dengan `ALTER USER`, lalu tesnya lulus. Build juga sempat gagal karena ada tag `<dependency>` yang tidak ditutup di `api/pom.xml`.
 
 ## Penggunaan AI
 
